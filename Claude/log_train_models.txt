@@ -1,0 +1,34 @@
+Evaluation metric: RECALL (sensitivity) is the primary metric.
+  In diabetes screening a missed diabetic (false negative) goes untreated and
+  develops complications. A false positive only costs a cheap confirmatory test.
+Tuning objective: F2 score (F-beta with beta = 2).
+  Optimising recall alone is degenerate: flagging every patient gives recall 1.0.
+  F2 weights recall 4x more than precision, so it favours sensitive models
+  without rewarding a classifier that flags everyone. 
+
+Loaded 768 patients, 8 features, prevalence 34.9%, missing cells 797
+
+=== Split 85/15: train 652, test 116 ===
+  RandomForest recall 0.825 | precision 0.623 | specificity 0.737 | ROC-AUC 0.837 | PR-AUC 0.719 (CV F2 0.742, 43s)
+  XGBoost      recall 0.825 | precision 0.589 | specificity 0.697 | ROC-AUC 0.830 | PR-AUC 0.693 (CV F2 0.774, 7s)
+
+=== Split 75/25: train 576, test 192 ===
+  RandomForest recall 0.731 | precision 0.613 | specificity 0.752 | ROC-AUC 0.821 | PR-AUC 0.710 (CV F2 0.716, 38s)
+  XGBoost      recall 0.836 | precision 0.577 | specificity 0.672 | ROC-AUC 0.826 | PR-AUC 0.715 (CV F2 0.747, 3s)
+
+=== Split 65/35: train 499, test 269 ===
+  RandomForest recall 0.713 | precision 0.632 | specificity 0.777 | ROC-AUC 0.823 | PR-AUC 0.708 (CV F2 0.683, 35s)
+  XGBoost      recall 0.840 | precision 0.603 | specificity 0.703 | ROC-AUC 0.828 | PR-AUC 0.713 (CV F2 0.745, 3s)
+
+Summary (primary metric: recall; fn = diabetics missed on the test set)
+split        model  recall  precision  specificity     f1  roc_auc  pr_auc  fn
+85/15 RandomForest  0.8250     0.6226       0.7368 0.7097   0.8372  0.7194   7
+85/15      XGBoost  0.8250     0.5893       0.6974 0.6875   0.8296  0.6930   7
+75/25 RandomForest  0.7313     0.6125       0.7520 0.6667   0.8213  0.7100  18
+75/25      XGBoost  0.8358     0.5773       0.6720 0.6829   0.8261  0.7146  11
+65/35 RandomForest  0.7128     0.6321       0.7771 0.6700   0.8232  0.7075  27
+65/35      XGBoost  0.8404     0.6031       0.7029 0.7022   0.8281  0.7126  15
+
+Highest test recall: XGBoost on the 65/35 split (0.840). Splits have different test sets, so compare models within a split rather than across splits.
+
+Saved results\model_results.csv, results\test_predictions.csv and 6 models in results\models

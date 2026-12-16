@@ -1,0 +1,31 @@
+=== 85/15 split: train 652, test 116 ===
+  RandomForest GOOD FIT: train/CV recall gap 0.05, CV log-loss near its minimum (lowest at 97), test recall consistent with CV
+  XGBoost      GOOD FIT: train/CV recall gap 0.06, CV log-loss near its minimum (lowest at 828), test recall consistent with CV
+
+=== 75/25 split: train 576, test 192 ===
+  RandomForest GOOD FIT: train/CV recall gap 0.08, CV log-loss near its minimum (lowest at 812), test recall consistent with CV
+  XGBoost      GOOD FIT: train/CV recall gap 0.08, CV log-loss near its minimum (lowest at 456), test recall consistent with CV
+
+=== 65/35 split: train 499, test 269 ===
+  RandomForest GOOD FIT: train/CV recall gap 0.13, CV log-loss near its minimum (lowest at 65), test recall consistent with CV
+  XGBoost      GOOD FIT: train/CV recall gap 0.10, CV log-loss near its minimum (lowest at 117), test recall consistent with CV
+
+Over-/under-fitting summary (rules: over-fitting if train-CV recall gap > 0.15, CV log-loss rising > 0.02 past its minimum, or test recall more than max(0.1, 2 SE) below CV recall; under-fitting if training log-loss >= 80% of no-skill, or training recall < 0.7 with a small gap):
+  RandomForest 85/15: good fit, 75/25: good fit, 65/35: good fit
+  XGBoost      85/15: good fit, 75/25: good fit, 65/35: good fit
+
+Averages across the three splits:
+              test_recall  recall_sd  cv_recall  precision  specificity  roc_auc  pr_auc  fn     se
+model                                                                                              
+RandomForest        0.756      0.060      0.737      0.622        0.755    0.827   0.712  52  0.054
+XGBoost             0.834      0.008      0.815      0.590        0.691    0.828   0.707  33  0.048
+
+Primary metric: recall (sensitivity). A missed diabetic is the costliest error in screening.
+A single test set's recall has a standard error of about 0.051, so small differences are within sampling noise.
+
+CHOOSE XGBoost: its mean test recall 0.834 beats RandomForest's 0.756 by 0.077. It missed 33 diabetics across the three test sets, against 52 for RandomForest.
+  Supporting figures for XGBoost: CV recall 0.815, precision 0.590, specificity 0.691, ROC-AUC 0.828, recall SD across splits 0.008.
+  Configuration to deploy: the one tuned on the 85/15 split (highest CV F2, 0.774):
+    {'colsample_bytree': 0.6699819708383744, 'gamma': 4.910841716647178, 'learning_rate': 0.057960731239867995, 'max_depth': 2, 'min_child_weight': 2, 'n_estimators': 484, 'reg_alpha': 0.0019024283247489587, 'reg_lambda': 4.916400722913763, 'scale_pos_weight': 2.6112744180817495, 'subsample': 0.8532405829093072}
+
+Figures and tables saved to Claude\results\evaluation

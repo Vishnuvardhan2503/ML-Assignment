@@ -1,0 +1,293 @@
+=================================================================
+DIABETES CLASSIFICATION: MODEL TRAINING
+=================================================================
+
+Primary evaluation metric: RECALL (SENSITIVITY)
+Reason: In diabetes screening, false negatives mean diabetic patients are missed. Recall measures the proportion of actual diabetic patients correctly identified.
+
+RandomizedSearchCV optimizes recall using training-only stratified cross-validation.
+
+Dataset loaded successfully
+Total samples: 776
+Features: 8
+
+Class distribution:
+Outcome / Target
+0    505
+1    271
+Name: count, dtype: int64
+
+Missing values per feature:
+Pregnancies                25
+glucose_level (mg/dL)      39
+Blood Pressure             63
+SKIN_THICKNESS            230
+Insulin (mu U/ml)         416
+BMI                        31
+Diabetes_Pedigree_Func      0
+Age                         2
+dtype: int64
+
+
+=================================================================
+TRAIN/TEST SPLIT: 85%/15%
+=================================================================
+
+Training samples: 659
+Testing samples: 117
+
+Training class distribution:
+Outcome / Target
+0    429
+1    230
+Name: count, dtype: int64
+
+Testing class distribution:
+Outcome / Target
+0    76
+1    41
+Name: count, dtype: int64
+
+
+-----------------------------------------------------------------
+MODEL: Random Forest
+-----------------------------------------------------------------
+
+Tuning Random Forest
+Cross-validation folds: 5
+Randomized search iterations: 20
+Selection metric: Recall
+Fitting 5 folds for each of 20 candidates, totalling 100 fits
+
+Best CV Recall: 0.7348
+
+Best parameters:
+{'classifier__bootstrap': False, 'classifier__class_weight': 'balanced', 'classifier__max_depth': 5, 'classifier__max_features': 'sqrt', 'classifier__min_samples_leaf': 1, 'classifier__min_samples_split': 13, 'classifier__n_estimators': 513}
+
+TEST SET RESULTS
+Recall (Primary): 0.7805
+Precision:        0.6400
+Specificity:      0.7632
+F1 Score:         0.7033
+ROC-AUC:          0.8216
+PR-AUC:           0.6882
+
+Confusion Matrix:
+True Negatives:  58
+False Positives: 18
+False Negatives: 9
+True Positives:  32
+
+
+-----------------------------------------------------------------
+MODEL: XGBoost
+-----------------------------------------------------------------
+
+Tuning XGBoost
+Cross-validation folds: 5
+Randomized search iterations: 20
+Selection metric: Recall
+Fitting 5 folds for each of 20 candidates, totalling 100 fits
+
+Best CV Recall: 0.5696
+
+Best parameters:
+{'classifier__colsample_bytree': np.float64(0.7596527212266415), 'classifier__gamma': np.float64(2.13402585824595), 'classifier__learning_rate': np.float64(0.14695524321624376), 'classifier__max_depth': 4, 'classifier__min_child_weight': 5, 'classifier__n_estimators': 589, 'classifier__reg_lambda': np.float64(0.5211124595788266), 'classifier__subsample': np.float64(0.7347607178575388)}
+
+TEST SET RESULTS
+Recall (Primary): 0.6829
+Precision:        0.6829
+Specificity:      0.8289
+F1 Score:         0.6829
+ROC-AUC:          0.8309
+PR-AUC:           0.7099
+
+Confusion Matrix:
+True Negatives:  63
+False Positives: 13
+False Negatives: 13
+True Positives:  28
+
+
+=================================================================
+TRAIN/TEST SPLIT: 75%/25%
+=================================================================
+
+Training samples: 582
+Testing samples: 194
+
+Training class distribution:
+Outcome / Target
+0    379
+1    203
+Name: count, dtype: int64
+
+Testing class distribution:
+Outcome / Target
+0    126
+1     68
+Name: count, dtype: int64
+
+
+-----------------------------------------------------------------
+MODEL: Random Forest
+-----------------------------------------------------------------
+
+Tuning Random Forest
+Cross-validation folds: 5
+Randomized search iterations: 20
+Selection metric: Recall
+Fitting 5 folds for each of 20 candidates, totalling 100 fits
+
+Best CV Recall: 0.7488
+
+Best parameters:
+{'classifier__bootstrap': False, 'classifier__class_weight': 'balanced', 'classifier__max_depth': 5, 'classifier__max_features': 'sqrt', 'classifier__min_samples_leaf': 1, 'classifier__min_samples_split': 13, 'classifier__n_estimators': 513}
+
+TEST SET RESULTS
+Recall (Primary): 0.7206
+Precision:        0.6125
+Specificity:      0.7540
+F1 Score:         0.6622
+ROC-AUC:          0.8054
+PR-AUC:           0.6339
+
+Confusion Matrix:
+True Negatives:  95
+False Positives: 31
+False Negatives: 19
+True Positives:  49
+
+
+-----------------------------------------------------------------
+MODEL: XGBoost
+-----------------------------------------------------------------
+
+Tuning XGBoost
+Cross-validation folds: 5
+Randomized search iterations: 20
+Selection metric: Recall
+Fitting 5 folds for each of 20 candidates, totalling 100 fits
+
+Best CV Recall: 0.6205
+
+Best parameters:
+{'classifier__colsample_bytree': np.float64(0.8426110669546335), 'classifier__gamma': np.float64(1.6898267159291511), 'classifier__learning_rate': np.float64(0.10650293943002245), 'classifier__max_depth': 6, 'classifier__min_child_weight': 7, 'classifier__n_estimators': 330, 'classifier__reg_lambda': np.float64(0.6618595597183481), 'classifier__subsample': np.float64(0.9266653415629146)}
+
+TEST SET RESULTS
+Recall (Primary): 0.5735
+Precision:        0.6393
+Specificity:      0.8254
+F1 Score:         0.6047
+ROC-AUC:          0.8116
+PR-AUC:           0.6870
+
+Confusion Matrix:
+True Negatives:  104
+False Positives: 22
+False Negatives: 29
+True Positives:  39
+
+
+=================================================================
+TRAIN/TEST SPLIT: 65%/35%
+=================================================================
+
+Training samples: 504
+Testing samples: 272
+
+Training class distribution:
+Outcome / Target
+0    328
+1    176
+Name: count, dtype: int64
+
+Testing class distribution:
+Outcome / Target
+0    177
+1     95
+Name: count, dtype: int64
+
+
+-----------------------------------------------------------------
+MODEL: Random Forest
+-----------------------------------------------------------------
+
+Tuning Random Forest
+Cross-validation folds: 5
+Randomized search iterations: 20
+Selection metric: Recall
+Fitting 5 folds for each of 20 candidates, totalling 100 fits
+
+Best CV Recall: 0.7440
+
+Best parameters:
+{'classifier__bootstrap': False, 'classifier__class_weight': 'balanced', 'classifier__max_depth': 5, 'classifier__max_features': 'sqrt', 'classifier__min_samples_leaf': 1, 'classifier__min_samples_split': 13, 'classifier__n_estimators': 513}
+
+TEST SET RESULTS
+Recall (Primary): 0.7158
+Precision:        0.6239
+Specificity:      0.7684
+F1 Score:         0.6667
+ROC-AUC:          0.8051
+PR-AUC:           0.6418
+
+Confusion Matrix:
+True Negatives:  136
+False Positives: 41
+False Negatives: 27
+True Positives:  68
+
+
+-----------------------------------------------------------------
+MODEL: XGBoost
+-----------------------------------------------------------------
+
+Tuning XGBoost
+Cross-validation folds: 5
+Randomized search iterations: 20
+Selection metric: Recall
+Fitting 5 folds for each of 20 candidates, totalling 100 fits
+
+Best CV Recall: 0.5851
+
+Best parameters:
+{'classifier__colsample_bytree': np.float64(0.8166031869068445), 'classifier__gamma': np.float64(0.8140470953216877), 'classifier__learning_rate': np.float64(0.16755052359850303), 'classifier__max_depth': 3, 'classifier__min_child_weight': 1, 'classifier__n_estimators': 351, 'classifier__reg_lambda': np.float64(1.6370746946375718), 'classifier__subsample': np.float64(0.782799754606763)}
+
+TEST SET RESULTS
+Recall (Primary): 0.5474
+Precision:        0.6341
+Specificity:      0.8305
+F1 Score:         0.5876
+ROC-AUC:          0.7907
+PR-AUC:           0.6356
+
+Confusion Matrix:
+True Negatives:  147
+False Positives: 30
+False Negatives: 43
+True Positives:  52
+
+
+=================================================================
+ALL MODEL TRAINING COMPLETED
+=================================================================
+
+RESULTS SUMMARY
+        model  train_ratio  test_ratio   recall  precision  specificity       f1  roc_auc   pr_auc
+Random Forest         0.85        0.15 0.780488   0.640000     0.763158 0.703297 0.821566 0.688201
+      XGBoost         0.85        0.15 0.682927   0.682927     0.828947 0.682927 0.830873 0.709934
+Random Forest         0.75        0.25 0.720588   0.612500     0.753968 0.662162 0.805439 0.633948
+      XGBoost         0.75        0.25 0.573529   0.639344     0.825397 0.604651 0.811625 0.687001
+Random Forest         0.65        0.35 0.715789   0.623853     0.768362 0.666667 0.805114 0.641834
+      XGBoost         0.65        0.35 0.547368   0.634146     0.830508 0.587571 0.790723 0.635613
+
+PRIMARY METRIC JUSTIFICATION
+Recall was used for hyperparameter selection because diabetes screening prioritizes identifying patients who actually have diabetes.
+A false negative can delay further medical assessment. However, recall should be interpreted alongside precision and specificity because excessive false positives can also create unnecessary follow-up testing.
+
+Results saved to: ChatGPT\diabetes_model_results.csv
+
+Total experiments: 6
+
+Expected experiments: 6 (2 classifiers x 3 train/test splits)

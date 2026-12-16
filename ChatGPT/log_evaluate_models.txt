@@ -1,0 +1,376 @@
+======================================================================
+DIABETES MODEL EVALUATION
+======================================================================
+
+Primary metric: Recall (Sensitivity)
+Reason: Diabetes screening prioritizes identifying actual diabetic patients and minimizing false negatives.
+
+No hyperparameter tuning will be performed.
+
+
+======================================================================
+MODEL: Random Forest
+SPLIT: 85_15
+======================================================================
+
+TEST SET METRICS
+Recall:       0.7805
+Precision:    0.6400
+Specificity:  0.7632
+F1:           0.7033
+ROC-AUC:      0.8216
+PR-AUC:       0.6882
+
+Confusion Matrix Counts
+TN: 58
+FP: 18
+FN: 9
+TP: 32
+
+Generating learning curves: Random Forest, 85_15
+  10 estimators completed
+  65 estimators completed
+  121 estimators completed
+  177 estimators completed
+  233 estimators completed
+  289 estimators completed
+  345 estimators completed
+  401 estimators completed
+  457 estimators completed
+  513 estimators completed
+
+MODEL FIT DIAGNOSIS
+POSSIBLE OVERFITTING
+There is a substantial recall gap between training and validation.
+Training recall: 0.8989
+CV validation recall: 0.7348
+Training log-loss: 0.3826
+CV validation log-loss: 0.5075
+
+Calculating permutation importance: Random Forest, 85_15
+
+TOP 5 IMPORTANT FEATURES
+              feature  importance_mean  importance_std
+glucose_level (mg/dL)         0.135366        0.050267
+                  Age         0.100000        0.028756
+                  BMI         0.053659        0.041248
+    Insulin (mu U/ml)         0.034146        0.022354
+          Pregnancies         0.029268        0.018252
+
+
+======================================================================
+MODEL: XGBoost
+SPLIT: 85_15
+======================================================================
+
+TEST SET METRICS
+Recall:       0.6829
+Precision:    0.6829
+Specificity:  0.8289
+F1:           0.6829
+ROC-AUC:      0.8309
+PR-AUC:       0.7099
+
+Confusion Matrix Counts
+TN: 63
+FP: 13
+FN: 13
+TP: 28
+
+Generating learning curves: XGBoost, 85_15
+  10 estimators completed
+  74 estimators completed
+  138 estimators completed
+  203 estimators completed
+  267 estimators completed
+  331 estimators completed
+  396 estimators completed
+  460 estimators completed
+  524 estimators completed
+  589 estimators completed
+
+MODEL FIT DIAGNOSIS
+OVERFITTING
+Training performance is substantially better than cross-validated validation performance.
+Training recall: 0.7978
+CV validation recall: 0.5696
+Training log-loss: 0.2903
+CV validation log-loss: 0.5459
+
+Calculating permutation importance: XGBoost, 85_15
+
+TOP 5 IMPORTANT FEATURES
+              feature  importance_mean  importance_std
+glucose_level (mg/dL)         0.163415        0.054045
+                  BMI         0.113415        0.050149
+                  Age         0.078049        0.025111
+       Blood Pressure         0.040244        0.011633
+    Insulin (mu U/ml)         0.031707        0.019049
+
+
+======================================================================
+MODEL: Random Forest
+SPLIT: 75_25
+======================================================================
+
+TEST SET METRICS
+Recall:       0.7206
+Precision:    0.6125
+Specificity:  0.7540
+F1:           0.6622
+ROC-AUC:      0.8054
+PR-AUC:       0.6339
+
+Confusion Matrix Counts
+TN: 95
+FP: 31
+FN: 19
+TP: 49
+
+Generating learning curves: Random Forest, 75_25
+  10 estimators completed
+  65 estimators completed
+  121 estimators completed
+  177 estimators completed
+  233 estimators completed
+  289 estimators completed
+  345 estimators completed
+  401 estimators completed
+  457 estimators completed
+  513 estimators completed
+
+MODEL FIT DIAGNOSIS
+POSSIBLE OVERFITTING
+There is a substantial recall gap between training and validation.
+Training recall: 0.8917
+CV validation recall: 0.7488
+Training log-loss: 0.3698
+CV validation log-loss: 0.5078
+
+Calculating permutation importance: Random Forest, 75_25
+
+TOP 5 IMPORTANT FEATURES
+              feature  importance_mean  importance_std
+glucose_level (mg/dL)         0.137500        0.050575
+                  Age         0.068382        0.031291
+                  BMI         0.061029        0.037859
+          Pregnancies         0.026471        0.016507
+    Insulin (mu U/ml)         0.023529        0.021513
+
+
+======================================================================
+MODEL: XGBoost
+SPLIT: 75_25
+======================================================================
+
+TEST SET METRICS
+Recall:       0.5735
+Precision:    0.6393
+Specificity:  0.8254
+F1:           0.6047
+ROC-AUC:      0.8116
+PR-AUC:       0.6870
+
+Confusion Matrix Counts
+TN: 104
+FP: 22
+FN: 29
+TP: 39
+
+Generating learning curves: XGBoost, 75_25
+  10 estimators completed
+  45 estimators completed
+  81 estimators completed
+  116 estimators completed
+  152 estimators completed
+  187 estimators completed
+  223 estimators completed
+  258 estimators completed
+  294 estimators completed
+  330 estimators completed
+
+MODEL FIT DIAGNOSIS
+POSSIBLE OVERFITTING
+There is a substantial recall gap between training and validation.
+Training recall: 0.7451
+CV validation recall: 0.6205
+Training log-loss: 0.3403
+CV validation log-loss: 0.4875
+
+Calculating permutation importance: XGBoost, 75_25
+
+TOP 5 IMPORTANT FEATURES
+               feature  importance_mean  importance_std
+ glucose_level (mg/dL)         0.171324        0.050789
+                   BMI         0.065441        0.026906
+                   Age         0.054412        0.025514
+Diabetes_Pedigree_Func         0.024265        0.027226
+           Pregnancies         0.018382        0.023194
+
+
+======================================================================
+MODEL: Random Forest
+SPLIT: 65_35
+======================================================================
+
+TEST SET METRICS
+Recall:       0.7158
+Precision:    0.6239
+Specificity:  0.7684
+F1:           0.6667
+ROC-AUC:      0.8051
+PR-AUC:       0.6418
+
+Confusion Matrix Counts
+TN: 136
+FP: 41
+FN: 27
+TP: 68
+
+Generating learning curves: Random Forest, 65_35
+  10 estimators completed
+  65 estimators completed
+  121 estimators completed
+  177 estimators completed
+  233 estimators completed
+  289 estimators completed
+  345 estimators completed
+  401 estimators completed
+  457 estimators completed
+  513 estimators completed
+
+MODEL FIT DIAGNOSIS
+POSSIBLE OVERFITTING
+There is a substantial recall gap between training and validation.
+Training recall: 0.9005
+CV validation recall: 0.7440
+Training log-loss: 0.3533
+CV validation log-loss: 0.4984
+
+Calculating permutation importance: Random Forest, 65_35
+
+TOP 5 IMPORTANT FEATURES
+              feature  importance_mean  importance_std
+glucose_level (mg/dL)         0.141053        0.046531
+                  BMI         0.117368        0.027905
+                  Age         0.070526        0.026858
+    Insulin (mu U/ml)         0.031579        0.016973
+       Blood Pressure         0.016316        0.010246
+
+
+======================================================================
+MODEL: XGBoost
+SPLIT: 65_35
+======================================================================
+
+TEST SET METRICS
+Recall:       0.5474
+Precision:    0.6341
+Specificity:  0.8305
+F1:           0.5876
+ROC-AUC:      0.7907
+PR-AUC:       0.6356
+
+Confusion Matrix Counts
+TN: 147
+FP: 30
+FN: 43
+TP: 52
+
+Generating learning curves: XGBoost, 65_35
+  10 estimators completed
+  47 estimators completed
+  85 estimators completed
+  123 estimators completed
+  161 estimators completed
+  199 estimators completed
+  237 estimators completed
+  275 estimators completed
+  313 estimators completed
+  351 estimators completed
+
+MODEL FIT DIAGNOSIS
+OVERFITTING
+Training performance is substantially better than cross-validated validation performance.
+Training recall: 0.9503
+CV validation recall: 0.5851
+Training log-loss: 0.1452
+CV validation log-loss: 0.5902
+
+Calculating permutation importance: XGBoost, 65_35
+
+TOP 5 IMPORTANT FEATURES
+              feature  importance_mean  importance_std
+glucose_level (mg/dL)         0.156316        0.034797
+                  BMI         0.080526        0.024971
+    Insulin (mu U/ml)         0.006316        0.015035
+          Pregnancies         0.006316        0.023158
+                  Age         0.005263        0.028343
+
+
+======================================================================
+FINAL MODEL COMPARISON
+======================================================================
+               recall  precision  specificity      f1  roc_auc  pr_auc
+model                                                                 
+Random Forest  0.7390     0.6255       0.7618  0.6774   0.8107  0.6547
+XGBoost        0.6013     0.6521       0.8283  0.6250   0.8111  0.6775
+
+
+======================================================================
+FINAL RECOMMENDATION
+======================================================================
+
+Recommended model: Random Forest
+Average recall: 0.7390
+Average precision: 0.6255
+Average specificity: 0.7618
+Average F1: 0.6774
+Average ROC-AUC: 0.8107
+Average PR-AUC: 0.6547
+
+Recall difference compared with XGBoost: +0.1377
+
+REASON FOR SELECTION:
+Random Forest achieved the strongest average recall across the three test splits, with PR-AUC and specificity used as tie-breakers.
+
+
+======================================================================
+OVERFITTING / UNDERFITTING SUMMARY
+======================================================================
+
+Random Forest
+split            diagnosis  train_recall  validation_recall  recall_gap
+85_15 POSSIBLE OVERFITTING      0.898913           0.734783    0.164130
+75_25 POSSIBLE OVERFITTING      0.891669           0.748780    0.142888
+65_35 POSSIBLE OVERFITTING      0.900547           0.743968    0.156579
+
+Overfitting indications: 3/3
+Underfitting indications: 0/3
+
+XGBoost
+split            diagnosis  train_recall  validation_recall  recall_gap
+85_15          OVERFITTING      0.797826           0.569565    0.228261
+75_25 POSSIBLE OVERFITTING      0.745058           0.620488    0.124570
+65_35          OVERFITTING      0.950304           0.585079    0.365225
+
+Overfitting indications: 3/3
+Underfitting indications: 0/3
+
+
+======================================================================
+EVALUATION COMPLETED
+======================================================================
+
+Generated output directories:
+confusion: ChatGPT\evaluation_results\confusion_matrices
+learning: ChatGPT\evaluation_results\learning_curves
+roc: ChatGPT\evaluation_results\roc_curves
+pr: ChatGPT\evaluation_results\precision_recall_curves
+importance: ChatGPT\evaluation_results\feature_importance
+
+Summary files:
+ChatGPT\evaluation_results\final_evaluation_results.csv
+ChatGPT\evaluation_results\fit_diagnosis.csv
+
+No additional hyperparameter tuning was performed.

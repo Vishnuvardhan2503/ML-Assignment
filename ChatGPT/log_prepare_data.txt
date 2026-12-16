@@ -1,0 +1,20 @@
+
+Per-column cleaning summary
+                column  cells_affected  missing_after_cleaning                                                                          action
+           Pregnancies              68                      25 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+ glucose_level (mg/dL)              90                      39 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+        Blood Pressure             111                      63 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+        SKIN_THICKNESS             230                     230 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+     Insulin (mu U/ml)             369                     416 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+                   BMI             115                      31 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+Diabetes_Pedigree_Func             119                       0 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+                   Age               2                       2 Parsed numeric formats; converted missing, invalid and impossible values to NaN
+      Outcome / Target             220                       0            Mapped Positive/Pos/Yes/True/1 to 1 and Negative/Neg/No/False/0 to 0
+
+Rows retained: 776
+CSV saved: ChatGPT\diabetes_prepared.csv
+
+Figures saved:
+  ChatGPT\eda_class_balance.png
+  ChatGPT\eda_feature_distributions.png
+  ChatGPT\eda_correlation_matrix.png

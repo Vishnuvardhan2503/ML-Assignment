@@ -1,0 +1,50 @@
+Read 776 data rows x 9 columns
+Saved diabetes_prepared.csv: 768 rows (0 unlabeled and 8 duplicate rows removed). Missing values are left as empty cells; impute them inside the modelling pipeline, fitted on training data only.
+
+Per-column cleaning report (counts are cells in the raw sheet):
+                  column                      issue  cells                                           action
+             Pregnancies              quoted_number     43             surrounding quotes removed -> number
+             Pregnancies              missing_token     25 placeholder (?, N/A, null, None, missing) -> NaN
+             Pregnancies TOTAL unique cells changed     68                                                 
+                 Glucose                unit_suffix     66                      unit text removed -> number
+                 Glucose              missing_token     19 placeholder (?, N/A, null, None, missing) -> NaN
+                 Glucose                 empty_cell     15                                empty cell -> NaN
+                 Glucose    zero_means_not_measured      5                              impossible 0 -> NaN
+                 Glucose TOTAL unique cells changed    105                                                 
+           BloodPressure                 empty_cell     17                                empty cell -> NaN
+           BloodPressure                unit_suffix     67                      unit text removed -> number
+           BloodPressure              missing_token      4 placeholder (?, N/A, null, None, missing) -> NaN
+           BloodPressure             sentinel_value      9                         -999 missing code -> NaN
+           BloodPressure    zero_means_not_measured     33                              impossible 0 -> NaN
+           BloodPressure TOTAL unique cells changed    128                                                 
+           SkinThickness    zero_means_not_measured    230                              impossible 0 -> NaN
+           SkinThickness          implausible_value      1                   outside plausible range -> NaN
+           SkinThickness TOTAL unique cells changed    231                                                 
+                 Insulin                 empty_cell     47                                empty cell -> NaN
+                 Insulin             number_as_word     16                word -> number (e.g. 'zero' -> 0)
+                 Insulin    zero_means_not_measured    369                              impossible 0 -> NaN
+                 Insulin TOTAL unique cells changed    416                                                 
+                     BMI                unit_suffix     58                      unit text removed -> number
+                     BMI              decimal_comma     27                   decimal comma -> decimal point
+                     BMI              missing_token     21 placeholder (?, N/A, null, None, missing) -> NaN
+                     BMI    zero_means_not_measured     10                              impossible 0 -> NaN
+                     BMI TOTAL unique cells changed    115                                                 
+DiabetesPedigreeFunction              quoted_number     37             surrounding quotes removed -> number
+DiabetesPedigreeFunction              decimal_comma     82                   decimal comma -> decimal point
+DiabetesPedigreeFunction TOTAL unique cells changed    119                                                 
+                     Age          implausible_value      2                   outside plausible range -> NaN
+                     Age TOTAL unique cells changed      2                                                 
+                 Outcome          text_label_mapped    220                        text/boolean label -> 0/1
+                 Outcome TOTAL unique cells changed    220                                                 
+
+Why impossible values were set to NaN:
+  Pregnancies               kept range [0, 20]: A count: it can't be negative or fractional. 0 is a valid answer.
+  Glucose                   kept range [20, 600]: 0 mg/dL is incompatible with life; below 20 a patient is unconscious and could not sit an OGTT.
+  BloodPressure             kept range [20, 180]: A diastolic pressure of 0 only occurs in cardiac arrest. -999 is a missing-data code.
+  SkinThickness             kept range [2, 80]: A triceps skinfold can't be 0 mm. Standard calipers open to about 60-80 mm, so 99 mm can't be a real reading.
+  Insulin                   kept range [2, 1000]: 2-h serum insulin is never 0 after a glucose load; 0 is this dataset's 'not measured' code.
+  BMI                       kept range [10, 80]: BMI 0 means zero body weight; adults below ~12 do not survive.
+  DiabetesPedigreeFunction  kept range [0, 5]: A non-negative family-history score.
+  Age                       kept range [21, 100]: The cohort only enrolled women aged 21 or older; 500 and -25 are typing errors.
+
+Saved 4 figures to Claude\figures
